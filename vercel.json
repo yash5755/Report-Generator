@@ -1,22 +1,9 @@
 {
   "version": 2,
-  "framework": "nextjs",
-  "buildCommand": "cd website && pnpm run build",
-  "outputDirectory": "website/.next",
-  "installCommand": "cd website && pnpm install",
+  "rootDirectory": "website",
   "functions": {
-    "api/*.py": {
-      "runtime": "python3.9"
+    "api/generate.py": {
+      "runtime": "@vercel/python@4.3.0"
     }
-  },
-  "rewrites": [
-    {
-      "source": "/api/generate",
-      "destination": "/api/generate.py"
-    },
-    {
-      "source": "/api/upload",
-      "destination": "/api/upload.py"
-    }
-  ]
+  }
 }
