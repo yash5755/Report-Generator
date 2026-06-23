@@ -6,6 +6,9 @@
 @custom-variant dark (&:is(.dark *));
 @custom-variant light (&:is(.light *));
 
+/* Extra-small breakpoint for very small phones */
+@custom-variant xs (@media (min-width: 480px));
+
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: 'Sora', var(--font-geist-sans), 'Geist Fallback', sans-serif;
@@ -368,4 +371,34 @@
 input, textarea, select, button:active, iframe {
   transition-property: background-color, border-color, color, box-shadow, opacity, transform;
   transition-duration: 150ms;
+}
+
+/* ─────────────────────────────────────────────── */
+/*  MOBILE OPTIMIZATIONS                           */
+/* ─────────────────────────────────────────────── */
+
+/* Touch-friendly minimum tap targets */
+@media (max-width: 640px) {
+  button, [role="button"] {
+    min-height: 40px;
+  }
+  input, select, textarea {
+    font-size: 16px; /* Prevent iOS zoom on focus */
+  }
+  /* Smooth horizontal scrolling prevention */
+  body {
+    overflow-x: hidden;
+  }
+  /* Reduce section padding on small screens */
+  .step-section-padding {
+    padding: 1rem;
+  }
+}
+
+/* xs utility helpers */
+.xs\:inline { display: none; }
+.xs\:hidden { display: inline; }
+@media (min-width: 480px) {
+  .xs\:inline { display: inline; }
+  .xs\:hidden { display: none; }
 }
