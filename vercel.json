@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "framework": "nextjs",
+  "buildCommand": "cd website && pnpm run build",
+  "outputDirectory": "website/.next",
+  "installCommand": "cd website && pnpm install",
+  "functions": {
+    "api/*.py": {
+      "runtime": "python3.9"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/generate",
+      "destination": "/api/generate.py"
+    },
+    {
+      "source": "/api/upload",
+      "destination": "/api/upload.py"
+    }
+  ]
+}

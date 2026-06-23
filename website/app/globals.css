@@ -1,0 +1,371 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant light (&:is(.light *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Sora', var(--font-geist-sans), 'Geist Fallback', sans-serif;
+  --font-mono: 'JetBrains Mono', var(--font-geist-mono), 'Geist Mono Fallback', monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Map slate classes to our theme-aware variables */
+  --color-slate-50: var(--slate-50);
+  --color-slate-100: var(--slate-100);
+  --color-slate-200: var(--slate-200);
+  --color-slate-300: var(--slate-300);
+  --color-slate-400: var(--slate-400);
+  --color-slate-500: var(--slate-500);
+  --color-slate-600: var(--slate-600);
+  --color-slate-700: var(--slate-700);
+  --color-slate-800: var(--slate-800);
+  --color-slate-900: var(--slate-900);
+  --color-slate-950: var(--slate-950);
+
+  /* AWS Club GEU dynamic theme accents */
+  --color-indigo-600: var(--primary-accent);
+  --color-indigo-500: var(--primary-accent-hover);
+  --color-indigo-400: var(--primary-accent-light);
+  --color-indigo-900: var(--primary-accent-glow);
+
+  --color-violet-600: var(--secondary-accent);
+  --color-violet-500: var(--secondary-accent-hover);
+  --color-violet-900: var(--secondary-accent-glow);
+}
+
+/* ─────────────────────────────────────────────── */
+/*  DEFAULT / DARK MODE                            */
+/* ─────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --card: #18181b;
+  --card-foreground: #f4f4f5;
+  --popover: #18181b;
+  --popover-foreground: #f4f4f5;
+  --primary: #ff9900;
+  --primary-foreground: #09090b;
+  --secondary: #27272a;
+  --secondary-foreground: #f4f4f5;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #f4f4f5;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #ff9900;
+  --radius: 0.625rem;
+
+  /* Dark slate scale (natural) */
+  --slate-50:  #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --slate-950: #020617;
+
+  /* AWS Orange + Violet */
+  --primary-accent:       #ff9900;
+  --primary-accent-hover: #ffaa22;
+  --primary-accent-light: #ffc266;
+  --primary-accent-glow:  rgba(255, 153, 0, 0.15);
+
+  --secondary-accent:       #ad5cff;
+  --secondary-accent-hover: #be80ff;
+  --secondary-accent-glow:  rgba(173, 92, 255, 0.1);
+
+  /* Semantic surface tokens */
+  --surface-page:     #09090b;
+  --surface-elevated: #0f172a;
+  --surface-card:     #111827;
+  --surface-input:    #0a0a12;
+  --surface-muted:    #1e293b;
+  --text-primary:     #f1f5f9;
+  --text-secondary:   #94a3b8;
+  --text-muted:       #64748b;
+  --text-placeholder: #475569;
+  --border-subtle:    #1e293b;
+  --border-default:   #334155;
+  --title-gradient-from: #a5b4fc; /* indigo-300 */
+  --title-gradient-via:  #f1f5f9;
+  --title-gradient-to:   #c4b5fd; /* violet-300 */
+}
+
+/* ─────────────────────────────────────────────── */
+/*  EXPLICIT DARK CLASS                            */
+/* ─────────────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --card: #18181b;
+  --card-foreground: #f4f4f5;
+  --popover: #18181b;
+  --popover-foreground: #f4f4f5;
+  --primary: #ff9900;
+  --primary-foreground: #09090b;
+  --secondary: #27272a;
+  --secondary-foreground: #f4f4f5;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #f4f4f5;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #ff9900;
+
+  /* Dark slate scale */
+  --slate-50:  #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --slate-950: #09090b;
+
+  --primary-accent:       #ff9900;
+  --primary-accent-hover: #ffaa22;
+  --primary-accent-light: #ffc266;
+  --primary-accent-glow:  rgba(255, 153, 0, 0.15);
+
+  --secondary-accent:       #ad5cff;
+  --secondary-accent-hover: #be80ff;
+  --secondary-accent-glow:  rgba(173, 92, 255, 0.1);
+
+  --surface-page:     #09090b;
+  --surface-elevated: #0f172a;
+  --surface-card:     #111827;
+  --surface-input:    #0a0a12;
+  --surface-muted:    #1e293b;
+  --text-primary:     #f1f5f9;
+  --text-secondary:   #94a3b8;
+  --text-muted:       #64748b;
+  --text-placeholder: #475569;
+  --border-subtle:    #1e293b;
+  --border-default:   #334155;
+  --title-gradient-from: #a5b4fc;
+  --title-gradient-via:  #f1f5f9;
+  --title-gradient-to:   #c4b5fd;
+}
+
+/* ─────────────────────────────────────────────── */
+/*  LIGHT CLASS                                    */
+/* ─────────────────────────────────────────────── */
+.light {
+  color-scheme: light;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #ff9900;
+  --primary-foreground: #ffffff;
+  --secondary: #e2e8f0;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #e2e8f0;
+  --accent-foreground: #0f172a;
+  --border: #cbd5e1;
+  --input: #e2e8f0;
+  --ring: #ff9900;
+
+  /* REVERSED slate scale for light mode:
+     - slate-950 (page bg) → pure white
+     - slate-900 (elevated surface) → near-white
+     - slate-800 (card/panel bg) → light gray
+     - slate-700 (input bg) → softer gray
+     - slate-600 (border) → medium gray border
+     - slate-500 (muted text) → mid-gray readable
+     - slate-400 (secondary text) → dark-enough gray
+     - slate-300 (label text) → darker gray label
+     - slate-200 (primary text) → very dark for headings
+     - slate-100 (heading text) → near-black
+     - slate-50  (highest contrast text) → pure dark */
+  --slate-50:  #0f172a;   /* Darkest text — headings */
+  --slate-100: #1e293b;   /* Very dark text */
+  --slate-200: #334155;   /* Dark text for labels */
+  --slate-300: #475569;   /* Secondary label color */
+  --slate-400: #64748b;   /* Muted readable text */
+  --slate-500: #94a3b8;   /* Very muted text */
+  --slate-600: #cbd5e1;   /* Border / divider */
+  --slate-700: #e2e8f0;   /* Light input border / subtle bg */
+  --slate-800: #f1f5f9;   /* Light card bg */
+  --slate-900: #f8fafc;   /* Page-level lighter surface */
+  --slate-950: #ffffff;   /* Pure white page background */
+
+  /* Light mode accents — high contrast on white/light bg */
+  --primary-accent:       #e07800;  /* Deeper orange for text */
+  --primary-accent-hover: #b86200;
+  --primary-accent-light: #c05700;  /* Extra deep for indigo-400 light mode active */
+  --primary-accent-glow:  rgba(224, 120, 0, 0.1);
+
+  --secondary-accent:       #6d28d9;  /* Deep violet */
+  --secondary-accent-hover: #5b21b6;
+  --secondary-accent-glow:  rgba(109, 40, 217, 0.08);
+
+  /* Semantic surface tokens */
+  --surface-page:     #f8fafc;
+  --surface-elevated: #f1f5f9;
+  --surface-card:     #ffffff;
+  --surface-input:    #f8fafc;
+  --surface-muted:    #e2e8f0;
+  --text-primary:     #0f172a;
+  --text-secondary:   #334155;
+  --text-muted:       #64748b;
+  --text-placeholder: #94a3b8;
+  --border-subtle:    #e2e8f0;
+  --border-default:   #cbd5e1;
+  --title-gradient-from: #c05700;  /* Deep orange */
+  --title-gradient-via:  #0f172a;  /* Dark text */
+  --title-gradient-to:   #6d28d9;  /* Deep violet */
+}
+
+/* ─────────────────────────────────────────────── */
+/*  BASE LAYER                                     */
+/* ─────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ─────────────────────────────────────────────── */
+/*  LIGHT MODE SPECIFIC OVERRIDES                  */
+/*  (scoped to .light class to avoid dark bleed)   */
+/* ─────────────────────────────────────────────── */
+
+/* Title gradient text — works in both dark and light modes */
+.title-gradient {
+  background: linear-gradient(135deg, var(--title-gradient-from), var(--title-gradient-via), var(--title-gradient-to));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Input / Select / Textarea fields in light mode */
+.light input,
+.light select,
+.light textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+.light input:focus,
+.light select:focus,
+.light textarea:focus {
+  border-color: var(--primary-accent) !important;
+  box-shadow: 0 0 0 3px rgba(224, 120, 0, 0.12) !important;
+}
+
+/* Surface overrides: panels, cards, modals */
+.light .modal-surface {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* Dropdown options in light mode */
+.light option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* Glass cards and blurred panels */
+.light .glass-panel {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(12px);
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Step indicator active glow */
+.light .step-active {
+  background: rgba(224, 120, 0, 0.06) !important;
+  border-color: rgba(224, 120, 0, 0.6) !important;
+}
+
+/* Section nav sidebar in light mode */
+.light .section-active {
+  background-color: rgba(224, 120, 0, 0.08) !important;
+  border-color: rgba(224, 120, 0, 0.3) !important;
+  color: #c05700 !important;
+}
+
+/* ─────────────────────────────────────────────── */
+/*  GLOBAL TRANSITIONS FOR THEME SWITCH            */
+/* ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+/* Exclude transitions for specific elements that should not animate */
+input, textarea, select, button:active, iframe {
+  transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+  transition-duration: 150ms;
+}
