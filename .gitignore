@@ -35,7 +35,9 @@ tmp/
 website/tmp/
 website/uploads/*
 !website/uploads/.gitkeep
-reports/
+**/reports/*
+!**/reports/vvce_logo.jpeg
+!**/reports/vvce_logo1.jpeg
 projects/
 
 # IDE

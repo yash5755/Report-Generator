@@ -144,13 +144,13 @@ export default function Page() {
   // Sign-in gate modal: shown when user clicks Preview but is not signed in
   const [showSignInGateModal, setShowSignInGateModal] = useState(false)
 
-  // Dark/Light Theme state (defaults to dark mode, matches awsclubgeu theme options)
+  // Dark/Light Theme state (defaults to light mode, matches awsclubgeu theme options)
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
     if (typeof window !== "undefined") {
       const saved = localStorage.getItem("theme")
-      return saved ? saved === "dark" : true
+      return saved ? saved === "dark" : false
     }
-    return true
+    return false
   })
 
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -582,44 +582,44 @@ export default function Page() {
     }, 4000)
   }
 
-  // Pre-fill fields with sample bookstore project to wow students
+  // Pre-fill fields with sample DBMS OEE project
   const handleLoadSample = () => {
-    setProjectTitle("Online Bookstore Management System")
+    setProjectTitle("Autonomous Schema Evolution")
     setSubjectName("Database Management System Laboratory")
     setSubjectCode("BCSDL406")
     setDepartment("Computer Science & Engineering")
-    setSemester("6")
-    setAcademicYear("2024-2025")
-    setCourseOutcome("CO1: Implement database design concepts for real-world applications")
-    setProgramOutcomes("PO1, PO2, PO3")
+    setSemester("4")
+    setAcademicYear("2025-26")
+    setCourseOutcome("CO3")
+    setProgramOutcomes("PO3, PO5, PO8, PO9")
     setPso("PSO2")
     setSdg("SDG-9")
 
     setGuide({
-      name: "Dr. Rajesh Kumar",
+      name: "Prof. Vineetha B Y",
       designation: "Assistant Professor",
       department: "Computer Science & Engineering"
     })
 
     setStudents([
-      { name: "Aditya Sharma", usn: "4VV21CS001", section: "A" },
-      { name: "Bhavna Singh", usn: "4VV21CS012", section: "A" },
-      { name: "Chirag Patel", usn: "4VV21CS025", section: "A" },
-      { name: "Diana Desai", usn: "4VV21CS038", section: "A" }
+      { name: "Varsha N", usn: "4VV24CS326", section: "A" },
+      { name: "Vibha S", usn: "4VV24CS333", section: "A" },
+      { name: "Yashas U", usn: "4VV24CS343", section: "A" },
+      { name: "Yashwanth R", usn: "4VV24CS346", section: "A" }
     ])
 
     const sampleContent: Record<string, string> = {
-      abstract: "This project implements a comprehensive online bookstore management system using MySQL database. The system allows customers to browse books, manage shopping carts, and process orders. Administrative features include inventory management, user management, and sales reporting.",
-      introduction: "E-commerce platforms are critical in today's digital world. This project aims to develop a robust bookstore management system that demonstrates key database concepts including normalization, indexing, and transaction management. The system supports multiple user roles with appropriate access controls and data security measures.",
-      objectives: "Design and implement a normalized relational database schema\nImplement user authentication and authorization mechanisms\nDevelop inventory management module with real-time stock tracking\nCreate reporting and analytics features for business intelligence\nEnsure data integrity and implement backup strategies",
-      system_analysis: "The system follows a three-tier architecture with presentation, business logic, and data layers. Entity-Relationship modeling identified seven main entities: Users, Books, Categories, Orders, OrderItems, Inventory, and Reviews. The database is normalized to 3NF to eliminate data redundancy.",
-      algorithm: "1. User Authentication: Hash-based password verification\n2. Book Search: Full-text search with indexing\n3. Order Processing: ACID transactions for payment processing\n4. Inventory Update: Trigger-based automatic stock management\n5. Recommendation: Collaborative filtering algorithm",
-      technologies: "MySQL 8.0 - Relational Database\nPython 3.9 - Backend Development\nFlask 2.0 - Web Framework\nHTML5/CSS3/JavaScript - Frontend\nSQLAlchemy - ORM\nJWT - Authentication",
-      database_schema: "PRIMARY TABLES:\n• Users (UserID, Email, Password, Name, Phone)\n• Books (BookID, Title, Author, ISBN, Price, Category)\n• Orders (OrderID, UserID, OrderDate, TotalAmount, Status)\n• OrderItems (OrderItemID, OrderID, BookID, Quantity, Price)\n• Inventory (InventoryID, BookID, StockQuantity, WarehouseID)\n• Categories (CategoryID, CategoryName, Description)\nINDEXES: ISBN (UNIQUE), Email (UNIQUE), OrderDate, UserID",
-      screenshots: "Below are the screenshots of the bookstore homepage and inventory dashboard.\n[IMAGE: reports/vvce_logo.jpeg|Bookstore Dashboard Homepage]",
-      conclusion: "The implemented bookstore management system successfully demonstrates core database concepts including schema design, normalization, transaction management, and query optimization. The system handles 1000+ concurrent users and processes complex queries efficiently.",
-      future_scope: "Mobile application development\nMachine learning-based recommendation engine\nIntegration with payment gateways\nReal-time inventory synchronization across warehouses\nAdvanced analytics dashboard",
-      references: "Silberschatz, A., Korth, H. F., & Sudarshan, S. (2020). Database System Concepts (7th ed.). McGraw-Hill.\nGarcia-Molina, H., Ullman, J. D., & Widom, J. (2008). Database Systems: The Complete Book. Prentice Hall.\nDate, C. J. (2003). An Introduction to Database Systems (8th ed.). Database Systems.\nISO/IEC 9075-1:2016 - SQL Standard\nMySQL 8.0 Official Documentation: https://dev.mysql.com/doc/"
+      abstract: "Autonomous Schema Evolution is an intelligent database management system that automatically adapts and improves database schemas based on changing query patterns and workload behavior. Traditional database systems require manual intervention from Database Administrators (DBAs) to optimize performance through indexing and schema modifications.\n\nThe proposed system continuously monitors query execution logs, identifies frequently accessed columns, analyzes workload patterns, and generates schema evolution recommendations automatically. All modifications are recorded using version control mechanisms to ensure transparency, auditability, and rollback capability.\n\nThis project demonstrates the concept of self-managing databases and highlights how automation can improve database performance while reducing administrative effort.",
+      introduction: "Database systems are fundamental components of modern software applications. As applications evolve, database workloads and access patterns change significantly. To maintain performance and efficiency, database schemas often require modifications such as adding indexes, restructuring tables, or optimizing relationships.\n\nTraditionally, these changes are performed manually by Database Administrators after analyzing query logs and performance metrics. This process is time-consuming and requires expertise.\n\nAutonomous Schema Evolution introduces automation into this process by continuously monitoring query workloads, detecting optimization opportunities, and generating schema evolution recommendations. The system enables databases to adapt dynamically to changing requirements while maintaining data integrity and complete version history.",
+      objectives: "• Monitor database query patterns.\n• Analyze frequently accessed columns.\n• Generate optimization suggestions automatically.\n• Maintain version control for schema changes.\n• Improve overall database performance.",
+      system_analysis: "Existing System: Traditional database systems depend heavily on manual monitoring and optimization.\n\nLimitations:\n• Requires DBA intervention.\n• Time-consuming optimization process.\n• Human errors may occur.\n• Performance degradation may go unnoticed.\n\nProposed System: The proposed Autonomous Schema Evolution system automates workload analysis and schema optimization.\n\nAdvantages:\n• Automatic workload monitoring.\n• Intelligent query analysis.\n• Automatic schema evolution suggestions.\n• Complete audit trail.\n• Better performance and scalability.\n\nSystem Architecture:\nThe system consists of four major modules:\n1. Workload Monitoring Module - Captures and stores executed SQL queries in Query_Log.\n2. Pattern Analysis Module - Analyzes query logs and identifies frequently used columns.\n3. Schema Evolution Engine - Generates schema optimization recommendations.\n4. Version Management Module - Maintains schema version history and audit logs.",
+      algorithm: "Step 1: Read recent query logs.\nStep 2: Extract columns from WHERE clauses.\nStep 3: Count column access frequency.\nStep 4: Check existing indexes.\nStep 5: If frequency ≥ 3 and index does not exist: Generate evolution recommendation.\nStep 6: Store recommendation in Evolution_Action.\nStep 7: Apply modification after approval.\nStep 8: Record changes in Schema_Version.",
+      technologies: "• Component | Technology\n• Frontend | React.js\n• Backend | Node.js\n• API Framework | Express.js\n• Database | MySQL\n• Styling | CSS\n• Version Control | Custom Schema Version Module",
+      database_schema: "Database Tables:\n1. User - Stores user and administrator information.\n   Attributes: user_id (PK), username, role\n2. Query_Log - Stores executed query details.\n   Attributes: query_id (PK), query_text, execution_time, timestamp, user_id (FK)\n3. Schema_Version - Stores schema version information.\n   Attributes: version_id (PK), status, created_at, user_id (FK)\n4. Evolution_Action - Stores generated schema modifications.\n   Attributes: action_id (PK), action_type, sql_statement, version_id (FK)\n5. Table_Metadata - Stores database table information.\n   Attributes: table_id (PK), table_name\n6. Column_Metadata - Stores column information for schema tracking.\n   Attributes: column_id (PK), table_id (FK), column_name\n\nRelationships:\nUser → Query_Log (1:M)\nUser → Schema_Version (1:M)\nSchema_Version → Evolution_Action (1:M)\nTable_Metadata → Column_Metadata (1:M)",
+      screenshots: "Below are the screenshots showing the database monitoring dashboard, query execution terminal, and evolution recommendations application interface.\n[IMAGE: reports/vvce_logo.jpeg|Autonomous Schema Evolution Dashboard]",
+      conclusion: "The Autonomous Schema Evolution project successfully demonstrates how databases can intelligently adapt to changing workloads. By monitoring query behavior, analyzing access patterns, and generating optimization recommendations automatically, the system reduces administrative effort while improving database performance.\n\nThe project introduces the concept of self-managing databases and provides a practical demonstration of automated schema optimization techniques.",
+      future_scope: "• Fully automatic schema deployment.\n• Machine learning-based recommendation engine.\n• Automatic rollback support.\n• Cloud database integration.\n• Support for PostgreSQL and Oracle databases.\n• Predictive workload analysis.",
+      references: "1. Elmasri, R., and Navathe, S. B., Fundamentals of Database Systems.\n2. Silberschatz, A., Korth, H., and Sudarshan, S., Database System Concepts.\n3. MySQL Official Documentation.\n4. React.js Documentation.\n5. Node.js Documentation.\n6. Express.js Documentation.\n7. Oracle Autonomous Database Documentation.\n8. Research Papers on Autonomous Databases and Schema Evolution."
     }
 
     const updated = { ...sectionsCache }
@@ -632,7 +632,7 @@ export default function Page() {
     setSectionsOrder(DEFAULT_SECTIONS)
     setActiveSectionId("abstract")
 
-    triggerNotification("Sample bookstore data loaded successfully!", "success")
+    triggerNotification("Sample Autonomous Schema Evolution data loaded successfully!", "success")
   }
 
   // Handle dynamic student modifications
@@ -1191,7 +1191,7 @@ export default function Page() {
               <button
                 key={idx}
                 onClick={() => setActiveStep(idx)}
-                className="p-4 rounded-2xl text-left transition-all duration-300 relative group overflow-hidden"
+                className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl text-left transition-all duration-300 relative group overflow-hidden"
                 style={{
                   backgroundColor: isActive ? 'var(--surface-elevated)' : 'var(--surface-card)',
                   border: isActive 
@@ -1204,11 +1204,11 @@ export default function Page() {
                 }}
               >
                 {isActive && (
-                  <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-indigo-500 to-violet-600" />
+                  <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-indigo-500 to-violet-600" />
                 )}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
                   <div
-                    className="size-10 rounded-xl flex items-center justify-center transition duration-300"
+                    className="size-8 sm:size-10 rounded-lg sm:rounded-xl flex items-center justify-center transition duration-300 shrink-0"
                     style={{
                       backgroundColor: isActive 
                         ? 'rgba(255,153,0,0.12)'
@@ -1222,11 +1222,11 @@ export default function Page() {
                         : 'var(--text-muted)'
                     }}
                   >
-                    {isCompleted ? <CheckCircle className="size-5" /> : <StepIcon className="size-5" />}
+                    {isCompleted ? <CheckCircle className="size-4 sm:size-5" /> : <StepIcon className="size-4 sm:size-5" />}
                   </div>
                   <div>
-                    <div className="text-xs font-bold" style={{ color: 'var(--text-muted)' }}>STEP {idx + 1}</div>
-                    <div className="text-sm font-bold transition duration-200" style={{ color: 'var(--text-primary)' }}>{step.label}</div>
+                    <div className="text-[9px] sm:text-xs font-bold" style={{ color: 'var(--text-muted)' }}>STEP {idx + 1}</div>
+                    <div className="text-xs sm:text-sm font-bold transition duration-200" style={{ color: 'var(--text-primary)' }}>{step.label}</div>
                   </div>
                 </div>
               </button>
@@ -1235,7 +1235,7 @@ export default function Page() {
         </div>
 
         {/* Wizard Form Panels */}
-        <div className="rounded-3xl p-4 sm:p-6 md:p-8 backdrop-blur-xl shadow-xl relative min-h-[500px] flex flex-col justify-between gap-6 sm:gap-8" style={{ backgroundColor: 'var(--surface-card)', border: '1px solid var(--border-default)' }}>
+        <div className="rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 md:p-8 backdrop-blur-xl shadow-xl relative min-h-[400px] sm:min-h-[500px] flex flex-col justify-between gap-4 sm:gap-8" style={{ backgroundColor: 'var(--surface-card)', border: '1px solid var(--border-default)' }}>
           
           {/* STEP 1: Project Metadata */}
           {activeStep === 0 && (
@@ -1387,11 +1387,11 @@ export default function Page() {
                 <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Fill in the full name, USN, and class section details for all project authors.</p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                 {students.map((student, idx) => (
                   <div 
                     key={idx} 
-                    className="p-5 rounded-2xl relative group transition-all duration-300"
+                    className="p-4 sm:p-5 rounded-xl sm:rounded-2xl relative group transition-all duration-300"
                     style={{ backgroundColor: 'var(--surface-elevated)', border: '1px solid var(--border-default)' }}
                   >
                     <div className="flex items-center justify-between mb-4">
@@ -1532,11 +1532,67 @@ export default function Page() {
                 <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Rearrange heading orders, edit individual details, insert images, and add/remove custom sections dynamically.</p>
               </div>
 
+              {/* Mobile active section select & controls */}
+              {activeSectionId && (
+                <div className="lg:hidden flex flex-col gap-2 w-full animate-in fade-in duration-300">
+                  <label className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>Select Active Section</label>
+                  <div className="flex gap-2 w-full items-center">
+                    <select 
+                      value={activeSectionId} 
+                      onChange={(e) => setActiveSectionId(e.target.value)}
+                      className="flex-grow px-3 py-2.5 rounded-xl text-xs outline-none transition duration-150"
+                      style={{ backgroundColor: 'var(--surface-input)', border: '1px solid var(--border-default)', color: 'var(--text-primary)' }}
+                    >
+                      {sectionsOrder.map((id, index) => (
+                        <option key={id} value={id}>
+                          {index + 1}. {sectionsCache[id]?.title || id.toUpperCase()}
+                        </option>
+                      ))}
+                    </select>
+
+                    <div className="flex gap-1 items-center shrink-0">
+                      <button 
+                        onClick={() => moveSectionUp(activeSectionId)}
+                        disabled={sectionsOrder.indexOf(activeSectionId) === 0}
+                        className="p-2 rounded-xl border transition disabled:opacity-30 disabled:pointer-events-none"
+                        style={{ borderColor: 'var(--border-default)', backgroundColor: 'var(--surface-elevated)', color: 'var(--text-muted)' }}
+                      >
+                        <ArrowUp className="size-3.5" />
+                      </button>
+                      <button 
+                        onClick={() => moveSectionDown(activeSectionId)}
+                        disabled={sectionsOrder.indexOf(activeSectionId) === sectionsOrder.length - 1}
+                        className="p-2 rounded-xl border transition disabled:opacity-30 disabled:pointer-events-none"
+                        style={{ borderColor: 'var(--border-default)', backgroundColor: 'var(--surface-elevated)', color: 'var(--text-muted)' }}
+                      >
+                        <ArrowDown className="size-3.5" />
+                      </button>
+                      <button 
+                        onClick={() => deleteSection(activeSectionId)}
+                        className="p-2 rounded-xl border hover:text-rose-500 transition"
+                        style={{ borderColor: 'var(--border-default)', backgroundColor: 'var(--surface-elevated)', color: 'var(--text-muted)' }}
+                      >
+                        <Trash2 className="size-3.5" />
+                      </button>
+                    </div>
+
+                    <button 
+                      onClick={addCustomSection}
+                      className="p-2 rounded-xl border transition flex items-center justify-center shrink-0"
+                      style={{ borderColor: 'var(--border-default)', backgroundColor: 'var(--surface-elevated)', color: 'var(--text-primary)' }}
+                      title="Add Custom Section"
+                    >
+                      <Plus className="size-3.5" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {/* Split layout: left navigation and right details */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
                 
                 {/* Left navigation menu */}
-                <div className="lg:col-span-1 rounded-2xl p-4 flex flex-col justify-between min-h-[350px] max-h-[500px]" style={{ border: '1px solid var(--border-default)', backgroundColor: 'var(--surface-elevated)' }}>
+                <div className="hidden lg:flex lg:col-span-1 rounded-2xl p-4 flex flex-col justify-between min-h-[350px] max-h-[500px]" style={{ border: '1px solid var(--border-default)', backgroundColor: 'var(--surface-elevated)' }}>
                   <div className="flex flex-col gap-1.5 overflow-y-auto pr-1 flex-grow">
                     <span className="text-[10px] font-bold uppercase tracking-wider px-2 mb-2 block" style={{ color: 'var(--text-muted)' }}>ACTIVE SECTIONS</span>
                     {sectionsOrder.map((id, index) => {
