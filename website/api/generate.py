@@ -3,6 +3,7 @@ import json, os, sys, tempfile
 
 # The website/ directory IS the working root on Vercel (rootDirectory = "website")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 try:
     from data_models import ProjectData
@@ -12,6 +13,7 @@ try:
 except ImportError as e:
     READY = False
     IMPORT_ERR = str(e)
+
 
 
 class handler(BaseHTTPRequestHandler):
